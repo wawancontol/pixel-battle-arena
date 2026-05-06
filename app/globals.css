@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap");
+
+:root {
+  color-scheme: dark;
+}
+
+html, body {
+  background: radial-gradient(ellipse at 20% 0%, #2a0f3f 0%, #0a0612 55%, #050308 100%);
+  color: #e8e6f3;
+  min-height: 100vh;
+  font-family: "VT323", monospace;
+  font-size: 18px;
+  letter-spacing: 0.02em;
+}
+
+.font-pixel { font-family: "Press Start 2P", monospace; }
+
+.scanlines::before {
+  content: "";
+  position: fixed; inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.025) 0px,
+    rgba(255,255,255,0.025) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  z-index: 100;
+  mix-blend-mode: overlay;
+}
+
+.crt-glow {
+  text-shadow: 0 0 8px currentColor, 0 0 16px currentColor;
+}
+
+.btn-pixel {
+  @apply font-pixel text-xs px-4 py-3 bg-panel2 border-2 border-black shadow-[4px_4px_0_0_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_0_#000] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all;
+}
+
+.btn-primary { @apply btn-pixel bg-accent text-black hover:bg-accent2; }
+.btn-gold { @apply btn-pixel bg-gold text-black; }
+
+.panel {
+  @apply bg-panel border-2 border-black shadow-[6px_6px_0_0_#000];
+}
+
+.rarity-common { color: #9aa0b4; border-color: #9aa0b4; }
+.rarity-rare { color: #3ea6ff; border-color: #3ea6ff; }
+.rarity-epic { color: #b15bff; border-color: #b15bff; }
+.rarity-legendary { color: #ffb020; border-color: #ffb020; }
+
+.bg-rarity-common { background: linear-gradient(180deg,#3a3f55 0%, #1f2438 100%); }
+.bg-rarity-rare { background: linear-gradient(180deg,#1f4a80 0%, #0f2240 100%); }
+.bg-rarity-epic { background: linear-gradient(180deg,#5a2a90 0%, #2a1248 100%); }
+.bg-rarity-legendary { background: linear-gradient(180deg,#7a5510 0%, #3a2a08 100%); }
+
+.hp-bar { background: linear-gradient(90deg, #ff3b3b, #ff8b3b); }
+.mp-bar { background: linear-gradient(90deg, #3b8bff, #00e5ff); }
+.xp-bar { background: linear-gradient(90deg, #b15bff, #ff2bd6); }
+
+canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
